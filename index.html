@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Extreme Stress Test</title>
+<style>
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+#container {
+  text-align: center;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#warning {
+  color: red;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3e8e41;
+}
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="warning">PERINGATAN: Website ini akan sangat membebani CPU perangkat Anda. Dapat menyebabkan crash.</div>
+  <button onclick="startStressTest()">Mulai Extreme Stress Test</button>
+</div>
+
+<script>
+function startStressTest() {
+    let startTime = new Date().getTime();
+    let endTime = startTime + 10000;
+
+    while (new Date().getTime() < endTime) {
+        let i = 0;
+        while (i < 1000000) {
+            Math.sqrt(Math.random() * Math.random());
+            i++;
+        }
+    }
+
+    let crashTime = new Date().getTime();
+    let crashEndTime = crashTime + 10000;
+
+    while (new Date().getTime() < crashEndTime) {
+        for (let i = 0; i < 100; i++) {
+            window.open('', '_blank');
+        }
+    }
+}
+</script>
+</body>
+</html>
